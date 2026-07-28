@@ -1,4 +1,7 @@
 import os
+# Disable CopilotKit telemetry
+os.environ["COPILOTKIT_TELEMETRY_DISABLED"] = "true"
+
 from fastapi import FastAPI
 from dotenv import load_dotenv
 from copilotkit import CopilotKitMiddleware
