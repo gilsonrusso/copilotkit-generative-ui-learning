@@ -34,6 +34,7 @@ export function CopilotKitWrapper({ children }: CopilotKitWrapperProps) {
       url: "http://localhost:8002",
       threadId: "session-" + uuidv4(),
       // Enable automatic injection of the render_a2ui tool into the agent
+      injectA2UITool: true,
     });
   }, []);
 
