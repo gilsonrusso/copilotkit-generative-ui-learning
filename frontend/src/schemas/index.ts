@@ -22,3 +22,5 @@ const PieChartSchema = z.object({
 });
 
 export { FlightCardSchema, PieChartSchema };
+
+export * from "./catalog";

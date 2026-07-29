@@ -1,3 +1,4 @@
+from tools import get_sales_data
 import os
 # Disable CopilotKit telemetry
 os.environ["COPILOTKIT_TELEMETRY_DISABLED"] = "true"
@@ -10,7 +11,7 @@ from copilotkit import CopilotKitMiddleware
 load_dotenv()
 
 # CopilotKit and AG-UI dependencies for the AG-UI server
-from ag_ui_langgraph import add_langgraph_fastapi_endpoint
+from ag_ui_langgraph import add_langgraph_fastapi_endpoint, get_a2ui_tools
 from copilotkit import LangGraphAGUIAgent
 from langchain.agents import create_agent
 from langgraph.checkpoint.memory import MemorySaver
@@ -35,19 +36,25 @@ app.add_middleware(
 )
 
 
-# Retrieve LLM instance dynamically. 
-# Defaults to Gemini/Google, or OpenAI if LLM_PROVIDER=openai.
-# You can also pass "openai" or "gemini" directly to override: get_llm("openai")
-llm = get_llm()
+def create_graph():
+    llm = get_llm()
+    return create_agent(
+        model=llm,
+        checkpointer=MemorySaver(),
+        tools=[get_sales_data],
+        middleware=[CopilotKitMiddleware()],
+        system_prompt=(
+            "You are a helpful UI assistant powered by A2UI protocol.\n\n"
+            "Tool guidance:\n"
+            "- For sales/business data requests: first call get_sales_data to fetch the latest metrics, "
+            "then generate the visual dashboard using A2UI.\n"
+            "- For any request requiring cards, charts, tables, metrics, or rich UI: render an A2UI surface.\n\n"
+            "IMPORTANT: After calling a tool, do NOT repeat or summarize the data in text. "
+            "Respond with ONLY a single short confirmation sentence."
+        )
+    )
 
-graph = create_agent(
-    model=llm,
-    checkpointer=MemorySaver(),
-    tools=[],
-    middleware=[CopilotKitMiddleware()],
-    system_prompt=" You are a data analysis agent. "
-)
-
+graph = create_graph()
 
 agent = LangGraphAGUIAgent(
     name="lesson2_agent",

@@ -20,9 +20,10 @@ const COLORS = [
 export function PieChart({ title, data }: PieChartPropsType) {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
 
-  const total = data.reduce((sum, item) => sum + item.value, 0);
+  const safeData = data ?? [];
+  const total = safeData.reduce((sum, item) => sum + (item?.value ?? 0), 0);
 
-  if (total === 0 || data.length === 0) {
+  if (total === 0 || safeData.length === 0) {
     return (
       <Card
         sx={{
@@ -41,7 +42,7 @@ export function PieChart({ title, data }: PieChartPropsType) {
   }
 
   // Pre-calculate percentages and assign colors
-  const slices = data.map((item, index) => {
+  const slices = safeData.map((item, index) => {
     const percentage = total > 0 ? (item.value / total) * 100 : 0;
     const color = COLORS[index % COLORS.length];
     return {
@@ -106,7 +107,7 @@ export function PieChart({ title, data }: PieChartPropsType) {
             series={[
               {
                 id: "pie-series",
-                data: data.map((item, index) => ({
+                data: safeData.map((item, index) => ({
                   id: index,
                   value: item.value,
                   label: item.name,
