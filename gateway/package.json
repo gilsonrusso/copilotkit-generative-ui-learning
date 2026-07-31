@@ -1,0 +1,23 @@
+{
+  "name": "copilotkit-runtime-gateway",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Fastify Gateway Runtime for CopilotKit (100% MIT Open Source)",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "@copilotkit/runtime": "^1.63.2",
+    "@fastify/cors": "^10.0.2",
+    "dotenv": "^16.4.7",
+    "fastify": "^5.2.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.10",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3"
+  }
+}

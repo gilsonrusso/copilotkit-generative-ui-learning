@@ -2,10 +2,22 @@ import { Box } from "@mui/material";
 import { PieChart as MuiPieChart } from "@mui/x-charts/PieChart";
 import { COLORS } from "./utils";
 
-export function CatalogPieChart({ props }: { props: { data: any; innerRadius?: number } }) {
+export function CatalogPieChart({
+  props,
+}: {
+  props: { data: any; innerRadius?: number };
+}) {
   const data = props.data ?? [];
   return (
-    <Box sx={{ width: "100%", height: 200, display: "flex", justifyContent: "center", alignItems: "center" }}>
+    <Box
+      sx={{
+        width: "100%",
+        height: 200,
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
+      }}
+    >
       <MuiPieChart
         series={[
           {

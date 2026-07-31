@@ -5,14 +5,13 @@ os.environ["COPILOTKIT_TELEMETRY_DISABLED"] = "true"
 
 from fastapi import FastAPI
 from dotenv import load_dotenv
-from copilotkit import CopilotKitMiddleware
 
 # Load environment variables from .env file
 load_dotenv()
 
 # CopilotKit and AG-UI dependencies for the AG-UI server
-from ag_ui_langgraph import add_langgraph_fastapi_endpoint, get_a2ui_tools
-from copilotkit import LangGraphAGUIAgent
+from ag_ui_langgraph import add_langgraph_fastapi_endpoint
+from copilotkit import LangGraphAGUIAgent, CopilotKitMiddleware
 from langchain.agents import create_agent
 from langgraph.checkpoint.memory import MemorySaver
 
@@ -57,14 +56,16 @@ def create_graph():
 graph = create_graph()
 
 agent = LangGraphAGUIAgent(
-    name="lesson2_agent",
+    name="default",
     description="Lesson 2 chart agent",
     graph=graph
 )
 
+# Expose AG-UI direct endpoint at /
 add_langgraph_fastapi_endpoint(app=app, agent=agent, path="/")
 
 if __name__ == "__main__":
     # Start the server
     start_server(app, port=8002)
+
 

@@ -126,11 +126,11 @@ export function ChatArea({ onToggleSidebar, showMenuButton }: ChatAreaProps) {
       {/* Chat Container */}
       <Box sx={{ flexGrow: 1, height: "calc(100% - 72px)", width: "100%" }}>
         <CopilotChat
-          agentId="lesson2_agent"
+          agentId="default"
           labels={{
             chatInputPlaceholder: "Ask anything to the agent...",
             welcomeMessageText:
-              "Hello! I am lesson2_agent. Ask me to perform data analysis or charts.",
+              "Hello! Ask me to perform data analysis or charts.",
           }}
         />
       </Box>
